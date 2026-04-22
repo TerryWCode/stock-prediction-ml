@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stock Prediction ML - ECE1100 Project</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📈 Stock Prediction AI</h1>
+            <p class="subtitle">Machine Learning Stock Price Predictor</p>
+        </header>
+
+        <main>
+            <!-- Search Section -->
+            <section class="search-section">
+                <div class="search-box">
+                    <input type="text" id="tickerInput" placeholder="Enter stock ticker (e.g., AAPL, TSLA, MSFT)" />
+                    <button id="analyzeBtn" onclick="analyzeStock()">Analyze Stock</button>
+                </div>
+                <div id="loading" class="loading hidden">Analyzing... This may take 10-30 seconds...</div>
+                <div id="error" class="error hidden"></div>
+            </section>
+
+            <!-- Results Section -->
+            <div id="results" class="hidden">
+                <!-- Prediction Card -->
+                <section class="prediction-card">
+                    <h2 id="tickerTitle">-</h2>
+                    <div class="prediction-result">
+                        <div class="prediction-main">
+                            <span class="prediction-label">Next Day Prediction:</span>
+                            <span id="prediction" class="prediction-value">-</span>
+                        </div>
+                        <div class="current-price">
+                            <span>Current Price:</span>
+                            <span id="currentPrice">$-</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Model Performance Metrics -->
+                <section class="metrics-grid">
+                    <div class="metric-card">
+                        <div class="metric-value" id="accuracy">-</div>
+                        <div class="metric-label">Accuracy</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="precision">-</div>
+                        <div class="metric-label">Precision</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="recall">-</div>
+                        <div class="metric-label">Recall</div>
+                    </div>
+                    <div class="metric-card">
+                        <div class="metric-value" id="f1score">-</div>
+                        <div class="metric-label">F1 Score</div>
+                    </div>
+                </section>
+
+                <!-- Recent Predictions Timeline -->
+                <section class="timeline-section">
+                    <h3>📊 Recent Predictions (Last 30 Days)</h3>
+                    <div id="timeline" class="timeline"></div>
+                </section>
+
+                <!-- Feature Importance -->
+                <section class="feature-section">
+                    <h3>🎯 Most Important Features</h3>
+                    <div id="featureImportance" class="feature-list"></div>
+                </section>
+            </div>
+        </main>
+
+        <footer>
+            <p>ECE1100 Discovery Project | Machine Learning Stock Predictor</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
