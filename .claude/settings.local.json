@@ -3,7 +3,10 @@
     "allow": [
       "Bash(py -m pip install -r requirements.txt)",
       "Bash(py api.py)",
-      "Bash(npm start)"
+      "Bash(npm start)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nInitial commit: Stock prediction ML web app\n\n- Flask backend with REST API for stock analysis\n- Vanilla HTML/CSS/JS frontend (no React)\n- ML pipeline with Random Forest classifier\n- Technical indicators: RSI, MACD, Bollinger Bands, etc.\n- Interactive prediction timeline and feature importance viz\n- Vercel deployment ready\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")",
+      "Bash(git add -A)",
+      "Bash(git commit -m \"$(cat <<''EOF''\nRedesign UI: Clean professional interface with rotating dials\n\n- Removed purple gradient theme, replaced with clean gray/white design\n- Added interactive rotating dial controls for Period and Test Size\n- Dials rotate visually when adjusted with +/- buttons\n- Clean minimalist styling inspired by modern data dashboards\n- Removed emojis from headings\n- Improved typography and spacing\n- Better color contrast and accessibility\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nCo-Authored-By: Claude <noreply@anthropic.com>\nEOF\n)\")"
     ],
     "deny": [],
     "ask": []

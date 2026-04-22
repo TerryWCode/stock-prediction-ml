@@ -3,6 +3,47 @@ const API_URL = window.location.hostname === 'localhost'
     ? 'http://localhost:5000'
     : '';  // For production, API will be served from same domain
 
+// State management
+const state = {
+    periods: ['1y', '2y', '5y', 'max'],
+    currentPeriodIndex: 1, // Default: 2y
+    testSizes: [0.1, 0.15, 0.2, 0.25, 0.3],
+    currentTestSizeIndex: 2, // Default: 0.2 (20%)
+    dialRotations: {
+        period: 0,
+        testSize: 0
+    }
+};
+
+// Adjust Period Dial
+function adjustPeriod(delta) {
+    const newIndex = state.currentPeriodIndex + delta;
+    if (newIndex >= 0 && newIndex < state.periods.length) {
+        state.currentPeriodIndex = newIndex;
+        state.dialRotations.period += delta * 90; // Rotate 90 degrees per step
+
+        const dial = document.getElementById('periodDial');
+        dial.style.transform = `rotate(${state.dialRotations.period}deg)`;
+
+        document.getElementById('periodValue').textContent = state.periods[state.currentPeriodIndex];
+    }
+}
+
+// Adjust Test Size Dial
+function adjustTestSize(delta) {
+    const newIndex = state.currentTestSizeIndex + delta;
+    if (newIndex >= 0 && newIndex < state.testSizes.length) {
+        state.currentTestSizeIndex = newIndex;
+        state.dialRotations.testSize += delta * 72; // Rotate 72 degrees per step
+
+        const dial = document.getElementById('testSizeDial');
+        dial.style.transform = `rotate(${state.dialRotations.testSize}deg)`;
+
+        const testSizePercent = (state.testSizes[state.currentTestSizeIndex] * 100).toFixed(0);
+        document.getElementById('testSizeValue').textContent = `${testSizePercent}%`;
+    }
+}
+
 // Analyze Stock Function
 async function analyzeStock() {
     const ticker = document.getElementById('tickerInput').value.trim().toUpperCase();
@@ -25,10 +66,10 @@ async function analyzeStock() {
                 'Content-Type': 'application/json',
             },
             body: JSON.stringify({
-                period: '2y',
+                period: state.periods[state.currentPeriodIndex],
                 prediction_days: 1,
                 model_type: 'random_forest',
-                test_size: 0.2
+                test_size: state.testSizes[state.currentTestSizeIndex]
             })
         });
 
@@ -56,9 +97,7 @@ function displayResults(data) {
     // Update prediction
     const predictionEl = document.getElementById('prediction');
     predictionEl.textContent = data.latest_prediction;
-    predictionEl.style.background = data.latest_prediction === 'UP'
-        ? 'rgba(40, 167, 69, 0.3)'
-        : 'rgba(220, 53, 69, 0.3)';
+    predictionEl.className = `prediction-value ${data.latest_prediction === 'UP' ? 'up' : 'down'}`;
 
     // Update current price
     document.getElementById('currentPrice').textContent = `$${data.latest_price.toFixed(2)}`;

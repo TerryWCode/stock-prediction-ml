@@ -9,7 +9,7 @@
 <body>
     <div class="container">
         <header>
-            <h1>📈 Stock Prediction AI</h1>
+            <h1>Stock Prediction ML</h1>
             <p class="subtitle">Machine Learning Stock Price Predictor</p>
         </header>
 
@@ -18,9 +18,39 @@
             <section class="search-section">
                 <div class="search-box">
                     <input type="text" id="tickerInput" placeholder="Enter stock ticker (e.g., AAPL, TSLA, MSFT)" />
-                    <button id="analyzeBtn" onclick="analyzeStock()">Analyze Stock</button>
+
+                    <!-- Interactive Dial Controls -->
+                    <div class="controls">
+                        <div class="control-group">
+                            <span class="control-label">Period</span>
+                            <div class="dial-container">
+                                <div class="dial" id="periodDial">
+                                    <span class="dial-value" id="periodValue">2y</span>
+                                    <div class="dial-buttons">
+                                        <button class="dial-btn" onclick="adjustPeriod(1)">+</button>
+                                        <button class="dial-btn" onclick="adjustPeriod(-1)">−</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="control-group">
+                            <span class="control-label">Test Size</span>
+                            <div class="dial-container">
+                                <div class="dial" id="testSizeDial">
+                                    <span class="dial-value" id="testSizeValue">20%</span>
+                                    <div class="dial-buttons">
+                                        <button class="dial-btn" onclick="adjustTestSize(1)">+</button>
+                                        <button class="dial-btn" onclick="adjustTestSize(-1)">−</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="analyzeBtn" onclick="analyzeStock()">Analyze</button>
                 </div>
-                <div id="loading" class="loading hidden">Analyzing... This may take 10-30 seconds...</div>
+                <div id="loading" class="loading hidden">Analyzing stock data</div>
                 <div id="error" class="error hidden"></div>
             </section>
 
@@ -31,11 +61,11 @@
                     <h2 id="tickerTitle">-</h2>
                     <div class="prediction-result">
                         <div class="prediction-main">
-                            <span class="prediction-label">Next Day Prediction:</span>
+                            <span class="prediction-label">Next Day Prediction</span>
                             <span id="prediction" class="prediction-value">-</span>
                         </div>
                         <div class="current-price">
-                            <span>Current Price:</span>
+                            <span>Current Price</span>
                             <span id="currentPrice">$-</span>
                         </div>
                     </div>
@@ -63,13 +93,13 @@
 
                 <!-- Recent Predictions Timeline -->
                 <section class="timeline-section">
-                    <h3>📊 Recent Predictions (Last 30 Days)</h3>
+                    <h3>Recent Predictions (Last 30 Days)</h3>
                     <div id="timeline" class="timeline"></div>
                 </section>
 
                 <!-- Feature Importance -->
                 <section class="feature-section">
-                    <h3>🎯 Most Important Features</h3>
+                    <h3>Most Important Features</h3>
                     <div id="featureImportance" class="feature-list"></div>
                 </section>
             </div>
